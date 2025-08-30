@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nostra— Online Women's Shopping </title>
+  <meta name="description" content="Nostra—Online Women's Shopping " />
+  <style>
+    :root{
+      --accent:#e91e63;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f7f7fb;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.4}
+
+    /* Header */
+    .header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg, #fff 0%, #fbfbfe 100%);position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff8a80);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+    .nav{display:flex;gap:18px;align-items:center}
+    .search{display:flex;align-items:center;background:#f1f3f5;border-radius:10px;padding:8px 12px;gap:8px}
+    .search input{border:0;background:transparent;outline:none;width:240px}
+    .icon-btn{background:transparent;border:0;cursor:pointer;padding:8px;border-radius:8px}
+
+    /* Hero */
+    .hero{display:flex;gap:24px;align-items:center;padding:36px 28px}
+    .hero-left{flex:1}
+    .hero-right{flex:1;display:flex;justify-content:center}
+    .hero-card{background:linear-gradient(180deg,#fff,#fff);padding:18px;border-radius:14px;box-shadow:var(--shadow);max-width:560px}
+    .cta{display:inline-block;background:var(--accent);color:white;padding:10px 18px;border-radius:10px;text-decoration:none}
+
+    /* Layout */
+    .container{max-width:1200px;margin:0 auto;padding:12px 20px}
+    .filters{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+    .filter{background:white;padding:10px 12px;border-radius:10px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);overflow:hidden}
+    .product-img{height:260px;border-radius:10px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);}
+    .product-meta{padding:10px 4px}
+    .title{font-weight:600}
+    .price{font-weight:700;margin-top:6px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer}
+    .secondary{background:transparent;border:1px solid #e6e7ee;color:var(--muted)}
+
+    /* Cart */
+    .cart-drawer{position:fixed;right:20px;top:80px;width:360px;max-width:92vw;background:white;border-radius:14px;padding:14px;box-shadow:0 30px 60px rgba(2,6,23,0.16);z-index:80;display:none}
+    .cart-drawer.open{display:block}
+    .cart-items{max-height:360px;overflow:auto;margin-top:10px}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #f1f3f5}
+
+    /* Footer */
+    footer{padding:28px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width: 760px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .search input{width:120px}
+      .hero{flex-direction:column}
+      .hero-right{order:-1}
+    }
+    @media (max-width:480px){
+      .grid{grid-template-columns:1fr}
+      .header{padding:12px}
+      .search input{display:none}
+    }
+
+    /* small utility */
+    .badge{font-size:12px;background:#fef2f2;color:#b91c1c;padding:4px 8px;border-radius:999px}
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h1>Nostra</h1>
+        <div class="muted">Online Dresses &amp; Fashion</div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchInput" placeholder="Search dresses, collections..." />
+      </div>
+
+      <button class="icon-btn" id="wishlistBtn" title="Wishlist">
+        ❤️
+      </button>
+
+      <button class="icon-btn" id="cartBtn" title="Cart">
+        🛒 <span id="cartCount" class="badge" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-left">
+        <div class="hero-card">
+          <h2 style="margin:0 0 8px 0">New Summer Collection</h2>
+          <p class="muted">Flowy silhouettes, breathable fabrics — made for sunny days and rooftop evenings.</p>
+          <div style="margin-top:14px">
+            <a class="cta" href="#products">Shop Dresses</a>
+            <button class="secondary btn" style="margin-left:10px" onclick="openQuickTour()">Quick Tour</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div style="max-width:360px;text-align:center">
+          <div style="background:linear-gradient(135deg,#fff0f3,#fff);padding:10px;border-radius:12px;box-shadow:var(--shadow);">
+            <img src="./Images/hero.jpg" alt="hero" style="width:100%;border-radius:10px;display:block;object-fit:cover;height:320px">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 id="products">Featured Dresses</h3>
+        <div class="muted">Showing <span id="resultCount">0</span> results</div>
+      </div>
+
+      <div class="filters">
+        <div class="filter">
+          <label>Sort:</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low &uarr;</option>
+            <option value="price-desc">Price: High &darr;</option>
+          </select>
+        </div>
+
+        <div class="filter">
+          <label>Category:</label>
+          <select id="categorySelect">
+            <option value="all">All</option>
+            <option value="casual">Casual</option>
+            <option value="party">Party</option>
+            <option value="formal">Formal</option>
+          </select>
+        </div>
+
+        <div class="filter" style="margin-left:auto">
+          <button class="btn" onclick="clearFilters()">Clear filters</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite">
+        <!-- products inserted here -->
+      </div>
+
+    </section>
+  </main>
+
+  <aside id="cart" class="cart-drawer" aria-hidden="true">
+    <h4>Your cart</h4>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div class="muted">Total</div>
+      <div id="cartTotal" style="font-weight:700">₹0</div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn" onclick="checkout()">Checkout</button>
+      <button class="secondary btn" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="container">© Nostra Women's Shopping — made for learning. Not affiliated with any brand.</div>
+  </footer>
+
+  <script>
+    // Simple product dataset — replace with your own or fetch from an API
+    const PRODUCTS = [
+      {id:1,name:'Linen Summer Dress',price:1299,cat:'casual',img:'./Images/linen summer dress.jpg'},
+      {id:2,name:'Silk Evening Gown',price:4999,cat:'party',img:'./Images/silk evening gown.jpg'},
+      {id:3,name:'Casual Wrap Dress',price:1999,cat:'casual',img:'./Images/casual wrap dress.jpg'},
+      {id:4,name:'Floral Party Dress',price:2499,cat:'party',img:'./Images/Floral party dress.jpeg'},
+      {id:5,name:'Black Formal Dress',price:3499,cat:'formal',img:'./Images/black formal dress.jpg'},
+      {id:6,name:'Maxi Beach Dress',price:1599,cat:'casual',img:'./Images/maxi beach dress.jpg'},
+      {id:7,name:'Sequin Mini Dress',price:4299,cat:'party',img:'./Images/squin maxi dress.jpg'},
+      {id:8,name:'Office Sheath Dress',price:2199,cat:'formal',img:'./Images/office shealth dress.jpg'}
+    ];
+
+    // Cart state
+    let cart = JSON.parse(localStorage.getItem('nostra_cart') || '[]');
+
+    const gridEl = document.getElementById('grid');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartEl = document.getElementById('cart');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function formatCurrency(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+    function renderProducts(list){
+      gridEl.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="product-img"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
+          <div class="product-meta">
+            <div class="title">${p.name}</div>
+            <div class="muted">Category: ${p.cat}</div>
+            <div class="price">${formatCurrency(p.price)}</div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" onclick="addToCart(${p.id})">Add to cart</button>
+              <button class="secondary btn" onclick="quickView(${p.id})">Quick view</button>
+            </div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+      document.getElementById('resultCount').textContent = list.length;
+    }
+
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty++;
+      else cart.push({id:p.id,name:p.name,price:p.price,qty:1,img:p.img});
+      saveCart();
+      renderCart();
+      flashBadge();
+    }
+
+    function saveCart(){ localStorage.setItem('nostra_cart', JSON.stringify(cart)); }
+
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      if(cart.length===0){ cartItemsEl.innerHTML = '<div class="muted">Your cart is empty</div>'; cartCountEl.style.display='none'; cartTotalEl.textContent = formatCurrency(0); return; }
+      let total = 0;
+      cart.forEach(item=>{
+        total += item.price * item.qty;
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <img src="${item.img}" style="width:56px;height:56px;object-fit:cover;border-radius:8px">
+          <div style="flex:1">
+            <div style="font-weight:600">${item.name}</div>
+            <div class="muted">${formatCurrency(item.price)} • Qty: <strong>${item.qty}</strong></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button class="secondary btn" style="padding:6px 8px" onclick="decrease(${item.id})">−</button>
+            <button class="secondary btn" style="padding:6px 8px" onclick="increase(${item.id})">+</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(el);
+      });
+      cartTotalEl.textContent = formatCurrency(total);
+      cartCountEl.style.display='inline-block';
+      cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    function increase(id){ const it = cart.find(c=>c.id===id); if(it){it.qty++; saveCart(); renderCart();} }
+    function decrease(id){ const it = cart.find(c=>c.id===id); if(!it) return; it.qty--; if(it.qty<=0) cart = cart.filter(c=>c.id!==id); saveCart(); renderCart(); }
+
+    function openCart(){ cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden','false'); renderCart(); }
+    function closeCart(){ cartEl.classList.remove('open'); cartEl.setAttribute('aria-hidden','true'); }
+
+    cartBtn.addEventListener('click', ()=>{ openCart(); });
+
+    function checkout(){
+      if(cart.length===0){ alert('Cart is empty'); return; }
+      // For demo — simply clear cart and show a success
+      alert('Thank you for your purchase! (Demo)');
+      cart = [];
+      saveCart();
+      renderCart();
+      closeCart();
+    }
+
+    // Quick view modal (simple alert for demo)
+    function quickView(id){ const p = PRODUCTS.find(x=>x.id===id); if(!p) return; alert(p.name + '\nPrice: ' + formatCurrency(p.price) + '\nCategory: ' + p.cat); }
+
+    function flashBadge(){ cartCountEl.style.display='inline-block'; cartCountEl.style.transform='scale(1.2)'; setTimeout(()=>{cartCountEl.style.transform='scale(1)';},220); }
+
+    // Filters & search
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('sortSelect').addEventListener('change', applyFilters);
+    document.getElementById('categorySelect').addEventListener('change', applyFilters);
+
+    function applyFilters(){
+      let q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let cat = document.getElementById('categorySelect').value;
+      let sort = document.getElementById('sortSelect').value;
+
+      let res = PRODUCTS.filter(p=>{
+        if(cat!=='all' && p.cat!==cat) return false;
+        if(q && !(p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if(sort==='price-asc') res.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') res.sort((a,b)=>b.price-a.price);
+
+      renderProducts(res);
+    }
+
+    function clearFilters(){ document.getElementById('searchInput').value=''; document.getElementById('categorySelect').value='all'; document.getElementById('sortSelect').value='featured'; applyFilters(); }
+
+    // initialize
+    renderProducts(PRODUCTS);
+    renderCart();
+
+    function openQuickTour(){ alert('This is a demo clone UI. Replace dataset with real API and wire authentication/payment for a real store.'); }
+
+    // small helpers to persist cart across tabs
+    window.addEventListener('storage', (e)=>{
+      if(e.key==='nostra_cart') { cart = JSON.parse(e.newValue||'[]'); renderCart(); }
+    });
+
+  </script>
+</body>
+</html>
